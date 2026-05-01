@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrlitERP — Smart Business Management for Algeria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+
+<div class="sidebar-overlay" id="nav-overlay" onclick="closeMobileNav()"></div>
+
+<!-- NAV -->
+<nav class="nav" id="main-nav">
+  <div class="nav-container">
+    <div class="nav-logo">
+      <div class="logo-icon">📊</div>
+      Orlit<strong>ERP</strong>
+    </div>
+    <div class="nav-links" id="nav-links">
+      <a href="#features" class="nav-link" data-i18n="nav.features">Features</a>
+      <a href="#algerian" class="nav-link" data-i18n="nav.algeria">Algeria Focus</a>
+      <a href="#how" class="nav-link" data-i18n="nav.how">How It Works</a>
+    </div>
+    <div class="nav-actions">
+      <select class="lang-select" id="lang-select" onchange="setLanguage(this.value)" title="Language">
+        <option value="en">🌐 EN</option>
+        <option value="ar">🇩🇿 AR</option>
+        <option value="fr">🇫🇷 FR</option>
+        <option value="zh">🇨🇳 ZH</option>
+        <option value="es">🇪🇸 ES</option>
+        <option value="de">🇩🇪 DE</option>
+        <option value="it">🇮🇹 IT</option>
+        <option value="pt">🇧🇷 PT</option>
+        <option value="ru">🇷🇺 RU</option>
+        <option value="tr">🇹🇷 TR</option>
+      </select>
+      <button class="btn-nav-login" onclick="openAuthModal('login')" data-i18n="nav.login">Login</button>
+    </div>
+    <button class="nav-hamburger" id="nav-hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge animate-down" data-i18n="hero.badge">🇩🇿 Built for Algeria, Ready for the World</div>
+      <h1 class="hero-title animate-down d1">
+        <span data-i18n="hero.titleLine1">Run Your Business</span><br>
+        <span class="gradient-text" data-i18n="hero.titleAccent">Smarter</span>
+        <span data-i18n="hero.titleLine2"> with OrlitERP</span>
+      </h1>
+      <p class="hero-sub animate-down d2" data-i18n="hero.subtitle">
+        The complete ERP solution for Algerian businesses — CNAS, IRG, TVA, and Timbre Fiscal built right in. Manage everything from one dashboard.
+      </p>
+      <div class="hero-ctas animate-down d3">
+        <button class="btn-primary" onclick="openAuthModal('register')">
+          🚀 <span data-i18n="hero.getStarted">Get Started Free</span>
+        </button>
+        <button class="btn-ghost" onclick="showGuestConfirm()">
+          👁 <span data-i18n="hero.guest">Guest Trial (1hr)</span>
+        </button>
+      </div>
+      <div class="hero-trust animate-down d4">
+        <span>✓ <span data-i18n="hero.trust1">No credit card</span></span>
+        <span>✓ <span data-i18n="hero.trust2">Algerian standards</span></span>
+        <span>✓ <span data-i18n="hero.trust3">Arabic & French</span></span>
+      </div>
+    </div>
+
+    <div class="hero-visual animate-right">
+      <div class="dashboard-mockup">
+        <div class="mock-titlebar">
+          <div class="mock-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <span class="mock-url">OrlitERP — Dashboard</span>
+        </div>
+        <div class="mock-body">
+          <div class="mock-sidebar">
+            <div class="mock-si active"></div>
+            <div class="mock-si"></div>
+            <div class="mock-si"></div>
+            <div class="mock-si"></div>
+            <div class="mock-si"></div>
+            <div class="mock-si"></div>
+          </div>
+          <div class="mock-main">
+            <div class="mock-cards">
+              <div class="mock-card purple"><div class="mc-val">2.4M دج</div><div class="mc-lbl">Sales</div></div>
+              <div class="mock-card blue"><div class="mc-val">147</div><div class="mc-lbl">Orders</div></div>
+              <div class="mock-card green"><div class="mc-val">98%</div><div class="mc-lbl">Attendance</div></div>
+              <div class="mock-card red"><div class="mc-val">23</div><div class="mc-lbl">Low Stock</div></div>
+            </div>
+            <div class="mock-chart-area">
+              <div class="mock-bar" style="height:55%;animation-delay:.1s"></div>
+              <div class="mock-bar" style="height:75%;animation-delay:.2s"></div>
+              <div class="mock-bar" style="height:40%;animation-delay:.3s"></div>
+              <div class="mock-bar" style="height:90%;animation-delay:.4s"></div>
+              <div class="mock-bar" style="height:65%;animation-delay:.5s"></div>
+              <div class="mock-bar" style="height:80%;animation-delay:.6s"></div>
+              <div class="mock-bar" style="height:50%;animation-delay:.7s"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="float-badge fb1"><span>💰</span><div><strong>TVA 19%</strong><small>Auto-calculated</small></div></div>
+      <div class="float-badge fb2"><span>📊</span><div><strong>IRG Compliant</strong><small>Algerian Tax</small></div></div>
+      <div class="float-badge fb3"><span>✅</span><div><strong>CNAS / CASNOS</strong><small>Social Security</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat-item"><div class="stat-num" data-target="500" data-suffix="+">0</div><div class="stat-lbl" data-i18n="stats.businesses">Businesses</div></div>
+    <div class="stat-sep"></div>
+    <div class="stat-item"><div class="stat-num" data-target="14">0</div><div class="stat-lbl" data-i18n="stats.modules">ERP Modules</div></div>
+    <div class="stat-sep"></div>
+    <div class="stat-item"><div class="stat-num" data-target="10">0</div><div class="stat-lbl" data-i18n="stats.languages">Languages</div></div>
+    <div class="stat-sep"></div>
+    <div class="stat-item"><div class="stat-num" data-target="99" data-suffix="%">0</div><div class="stat-lbl" data-i18n="stats.uptime">Uptime</div></div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="section-wrap">
+    <div class="section-head reveal">
+      <div class="tag" data-i18n="features.tag">FEATURES</div>
+      <h2 data-i18n="features.title">Everything Your Business Needs</h2>
+      <p data-i18n="features.sub">A complete suite of tools designed for modern Algerian and global businesses</p>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card reveal">
+        <div class="feat-icon" style="background:#ede9fe;color:#7c3aed">💹</div>
+        <h3 data-i18n="feat.sales">Sales & CRM</h3>
+        <p data-i18n="feat.salesDesc">Track sales, manage customers, generate invoices with auto TVA and Timbre Fiscal.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon" style="background:#d1fae5;color:#059669">📦</div>
+        <h3 data-i18n="feat.inventory">Smart Inventory</h3>
+        <p data-i18n="feat.inventoryDesc">Real-time stock tracking with low-stock alerts and automatic reorder suggestions.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon" style="background:#dbeafe;color:#2563eb">👔</div>
+        <h3 data-i18n="feat.hr">HR & Payroll</h3>
+        <p data-i18n="feat.hrDesc">Full Algerian payroll: CNAS, CASNOS, IRG brackets, transport and meal allowances.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon" style="background:#fef3c7;color:#d97706">⚙️</div>
+        <h3 data-i18n="feat.mfg">Manufacturing</h3>
+        <p data-i18n="feat.mfgDesc">Plan production orders, track work-in-progress, and manage material consumption.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon" style="background:#fee2e2;color:#dc2626">📊</div>
+        <h3 data-i18n="feat.reports">Analytics</h3>
+        <p data-i18n="feat.reportsDesc">Interactive charts, financial reports, and real-time KPI dashboards.</p>
+      </div>
+      <div class="feat-card reveal">
+        <div class="feat-icon" style="background:#f0fdf4;color:#16a34a">🌍</div>
+        <h3 data-i18n="feat.multi">Multi-Language</h3>
+        <p data-i18n="feat.multiDesc">10 languages including Arabic RTL, French, English and Chinese with instant switching.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALGERIA FOCUS -->
+<section class="section alg-section" id="algerian">
+  <div class="section-wrap">
+    <div class="alg-grid">
+      <div class="alg-left reveal">
+        <div class="tag" data-i18n="alg.tag">🇩🇿 ALGERIA FIRST</div>
+        <h2 data-i18n="alg.title">Built for the Algerian Market</h2>
+        <p data-i18n="alg.sub">We embedded Algerian fiscal and social standards so you never calculate them manually.</p>
+        <div class="alg-list">
+          <div class="alg-item">
+            <div class="alg-icon">🏛️</div>
+            <div><strong data-i18n="alg.f1title">CNAS & CASNOS</strong><p data-i18n="alg.f1desc">Automatic social security deductions for employees and self-employed.</p></div>
+          </div>
+          <div class="alg-item">
+            <div class="alg-icon">💰</div>
+            <div><strong data-i18n="alg.f2title">IRG Tax Brackets</strong><p data-i18n="alg.f2desc">Progressive income tax per the latest Algerian Finance Law.</p></div>
+          </div>
+          <div class="alg-item">
+            <div class="alg-icon">🧾</div>
+            <div><strong data-i18n="alg.f3title">TVA + Timbre Fiscal</strong><p data-i18n="alg.f3desc">Auto VAT (19%, 9%, 7%) and stamp duty on every invoice.</p></div>
+          </div>
+          <div class="alg-item">
+            <div class="alg-icon">🚌</div>
+            <div><strong data-i18n="alg.f4title">Transport & Meal Allowances</strong><p data-i18n="alg.f4desc">Prime de transport and Prime de panier auto-calculated monthly.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="alg-right reveal">
+        <div class="payslip">
+          <div class="ps-head">
+            <div class="ps-logo">📊 OrlitERP</div>
+            <div class="ps-period" data-i18n="alg.payslip">Fiche de Paie — Janvier 2025</div>
+          </div>
+          <div class="ps-body">
+            <div class="ps-row"><span data-i18n="alg.baseSalary">Salaire de base</span><span class="ps-amount">45,000 دج</span></div>
+            <div class="ps-row"><span data-i18n="alg.transport">Prime de transport</span><span class="ps-amount green">+3,000 دج</span></div>
+            <div class="ps-row"><span data-i18n="alg.panier">Prime de panier</span><span class="ps-amount green">+1,500 دج</span></div>
+            <div class="ps-divider"></div>
+            <div class="ps-row"><span>CNAS (9%)</span><span class="ps-amount red">−4,050 دج</span></div>
+            <div class="ps-row"><span data-i18n="alg.irg">IRG</span><span class="ps-amount red">−2,100 دج</span></div>
+            <div class="ps-divider"></div>
+            <div class="ps-row ps-net"><span data-i18n="alg.net">Salaire Net</span><span class="ps-amount accent">43,350 دج</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="section-wrap">
+    <div class="section-head reveal">
+      <div class="tag" data-i18n="how.tag">HOW IT WORKS</div>
+      <h2 data-i18n="how.title">Up and Running in Minutes</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <div class="step-icon">📝</div>
+        <h3 data-i18n="how.s1title">Register</h3>
+        <p data-i18n="how.s1desc">Create your account or try as a guest for 1 full hour.</p>
+      </div>
+      <div class="step-line"></div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <div class="step-icon">⚙️</div>
+        <h3 data-i18n="how.s2title">Configure</h3>
+        <p data-i18n="how.s2desc">Add your products, employees, suppliers and customers.</p>
+      </div>
+      <div class="step-line"></div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <div class="step-icon">🚀</div>
+        <h3 data-i18n="how.s3title">Manage</h3>
+        <p data-i18n="how.s3desc">Run your full business from one beautiful dashboard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner reveal">
+    <h2 data-i18n="cta.title">Ready to Modernize Your Business?</h2>
+    <p data-i18n="cta.sub">Join hundreds of Algerian businesses already using OrlitERP</p>
+    <div class="hero-ctas">
+      <button class="btn-primary" onclick="openAuthModal('register')" data-i18n="cta.start">Start for Free</button>
+      <button class="btn-ghost" onclick="showGuestConfirm()" data-i18n="cta.guest">Try as Guest</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="nav-logo"><div class="logo-icon">📊</div>Orlit<strong>ERP</strong></div>
+    <p>© 2025 OrlitERP — <span data-i18n="footer.rights">All rights reserved</span></p>
+    <div class="footer-links">
+      <a href="#" data-i18n="footer.privacy">Privacy</a>
+      <a href="#" data-i18n="footer.terms">Terms</a>
+      <a href="#" data-i18n="footer.contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== AUTH MODAL ===== -->
+<div class="overlay" id="auth-modal" onclick="handleOverlayClick(event,'auth-modal')">
+  <div class="auth-box">
+    <button class="close-btn" onclick="closeAuthModal()">✕</button>
+    <div class="auth-logo"><div class="logo-icon">📊</div>Orlit<strong>ERP</strong></div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tab-login" onclick="switchTab('login')" data-i18n="auth.login">Login</button>
+      <button class="auth-tab" id="tab-register" onclick="switchTab('register')" data-i18n="auth.register">Register</button>
+    </div>
+
+    <!-- Login -->
+    <form id="form-login" onsubmit="handleLogin(event)">
+      <div class="field">
+        <label data-i18n="auth.email">Email</label>
+        <input type="email" id="login-email" class="finput" placeholder="you@company.com" required autocomplete="email">
+      </div>
+      <div class="field">
+        <label data-i18n="auth.password">Password</label>
+        <div class="input-wrap">
+          <input type="password" id="login-pass" class="finput" placeholder="••••••••" required autocomplete="current-password">
+          <button type="button" class="eye-btn" onclick="togglePass('login-pass',this)">👁</button>
+        </div>
+      </div>
+      <div class="auth-err" id="login-err"></div>
+      <button type="submit" class="btn-submit" id="btn-login">
+        <span data-i18n="auth.loginBtn">Login to OrlitERP</span>
+        <span class="spinner" style="display:none">⟳</span>
+      </button>
+      <p class="auth-foot">
+        <span data-i18n="auth.noAccount">No account?</span>
+        <a onclick="switchTab('register')" data-i18n="auth.registerLink">Register now</a>
+      </p>
+    </form>
+
+    <!-- Register -->
+    <form id="form-register" style="display:none" onsubmit="handleRegister(event)">
+      <div class="field-row">
+        <div class="field">
+          <label data-i18n="auth.fullName">Full Name</label>
+          <input type="text" id="reg-name" class="finput" placeholder="Ahmed Benali" required autocomplete="name">
+        </div>
+        <div class="field">
+          <label data-i18n="auth.company">Company</label>
+          <input type="text" id="reg-company" class="finput" placeholder="SARL Exemple" autocomplete="organization">
+        </div>
+      </div>
+      <div class="field">
+        <label data-i18n="auth.email">Email</label>
+        <input type="email" id="reg-email" class="finput" placeholder="you@company.com" required autocomplete="email">
+      </div>
+      <div class="field">
+        <label data-i18n="auth.password">Password</label>
+        <div class="input-wrap">
+          <input type="password" id="reg-pass" class="finput" placeholder="Min. 8 characters" required minlength="8" autocomplete="new-password" oninput="updateStrength(this.value)">
+          <button type="button" class="eye-btn" onclick="togglePass('reg-pass',this)">👁</button>
+        </div>
+        <div class="strength-wrap"><div class="strength-bar" id="strength-bar"></div></div>
+      </div>
+      <div class="field">
+        <label class="check-label">
+          <input type="checkbox" id="reg-terms" required>
+          <span data-i18n="auth.agreeTerms">I agree to the Terms of Service</span>
+        </label>
+      </div>
+      <div class="auth-err" id="reg-err"></div>
+      <button type="submit" class="btn-submit" id="btn-register">
+        <span data-i18n="auth.registerBtn">Create Free Account</span>
+        <span class="spinner" style="display:none">⟳</span>
+      </button>
+      <p class="auth-foot">
+        <span data-i18n="auth.haveAccount">Have an account?</span>
+        <a onclick="switchTab('login')" data-i18n="auth.loginLink">Login</a>
+      </p>
+    </form>
+
+    <div class="or-divider"><span data-i18n="auth.or">or</span></div>
+    <button class="btn-guest-alt" onclick="closeAuthModal();showGuestConfirm()">
+      👁 <span data-i18n="auth.continueGuest">Continue as Guest (1-hour trial)</span>
+    </button>
+  </div>
+</div>
+
+<!-- ===== GUEST MODAL ===== -->
+<div class="overlay" id="guest-modal" onclick="handleOverlayClick(event,'guest-modal')">
+  <div class="guest-box">
+    <div class="guest-icon-big">⏱️</div>
+    <h2 data-i18n="guest.title">Guest Trial Session</h2>
+    <p data-i18n="guest.desc">You'll have <strong>1 full hour</strong> to explore all features of OrlitERP. Data clears when the session ends.</p>
+    <ul class="guest-list">
+      <li>✅ <span data-i18n="guest.l1">Access all 14 ERP modules</span></li>
+      <li>✅ <span data-i18n="guest.l2">Add and test your data</span></li>
+      <li>✅ <span data-i18n="guest.l3">Experience all features fully</span></li>
+      <li>⚠️ <span data-i18n="guest.l4">Data is not saved after session ends</span></li>
+    </ul>
+    <button class="btn-submit" onclick="startGuestSession()" data-i18n="guest.start">Start 1-Hour Trial</button>
+    <button class="btn-cancel-guest" onclick="closeGuestModal()" data-i18n="guest.cancel">Cancel</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<script src="js/landing.js"></script>
+</body>
+</html>
